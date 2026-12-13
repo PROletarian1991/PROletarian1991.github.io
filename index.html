@@ -120,6 +120,9 @@ nav a:hover,nav a:focus-visible,nav a:active{color:var(--g)}
 .result strong{font-family:var(--disp);font-size:36px;line-height:1}
 .render{margin:12px 0 0;background:var(--frame);border-radius:12px;overflow:hidden}
 .render img{display:block;width:100%;height:auto}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:24px}
+.duo .render{margin:0}
+.duo img{aspect-ratio:3/4;object-fit:cover}
 .render figcaption{color:var(--cap);font-size:13px;padding:8px 12px}
 .photo{border:2px dashed var(--line);border-radius:12px;display:grid;place-items:center;color:var(--soft);font-size:14px;min-height:140px;text-align:center;padding:12px;background:var(--mist)}
 </style>
@@ -144,6 +147,10 @@ nav a:hover,nav a:focus-visible,nav a:active{color:var(--g)}
         <li><b>Outputs</b>Two MOSFET pyro channels with voltage sense, servo output, buzzer.</li>
       </ul>
       <div class="result"><strong>±2 bpm</strong><span>heart rate against a smartwatch, bench check</span></div>
+      <div class="duo">
+        <figure class="render"><img src="images/arliss-2025-drone.jpg" width="1050" height="1400" loading="lazy" alt="The ARLISS 2025 drone held in a hand: carbon arms, four motors, a GPS module and the flight electronics stack"><figcaption>ARLISS 2025 drone</figcaption></figure>
+        <figure class="render"><img src="images/arliss-2025-board-batch.jpg" width="1050" height="1400" loading="lazy" alt="Five assembled blue mission controller boards still in their fab panels, each with a serial number"><figcaption>Five boards from the fab, before the LoRa modules went on</figcaption></figure>
+      </div>
     </div>
   </div>
 </div></section>
@@ -163,6 +170,9 @@ nav a:hover,nav a:focus-visible,nav a:active{color:var(--g)}
 .pic{aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:var(--render)}
 .pic img{display:block;width:100%;height:100%;object-fit:cover}
 .pic.fit img{object-fit:contain}
+.pic.tall{aspect-ratio:3/4;max-width:420px;width:100%;justify-self:center}
+.card.wide.port{grid-template-columns:minmax(0,.7fr) minmax(0,1fr)}
+@media(max-width:760px){.card.wide.port{grid-template-columns:minmax(0,1fr)}}
 .card.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:center}
 .card.wide .txt{display:flex;flex-direction:column;gap:12px}
 @media(max-width:760px){.card.wide{grid-template-columns:minmax(0,1fr)}}
@@ -220,21 +230,22 @@ footer{font-size:14px;color:var(--soft);padding:20px max(5vw,16px)}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const projects=[
  {t:'Flight computer 2.0',who:'Personal, Altium',s:'built',img:'rp2040-flight-computer.jpg',alt:'Black flight computer PCB with USB-C, microSD slot, servo headers and three screw terminals',d:'Rocket flight computer with reverse-polarity protection on the main and pyro batteries, resettable fuses on the pyro and servo outputs, ESD-protected USB-C, voltage sensing on both batteries and both pyro channels, and logging to microSD plus a soldered NAND black box.',p:'RP2040, ADXL375 high-g accelerometer, BNO055 IMU, BMP581 altimeter, 2 pyro channels, 6 servo outputs'},
- {t:'BabyVTOL flight computer',who:'Personal',s:'design',img:'babyvtol.jpg',fit:1,alt:'3D render of a purple flight computer board with an RP2350 module, GPS patch antenna, radio module, XT60 battery connector and servo headers',d:'Flight computer for my EDF thrust-vector VTOL: a 4S input, separate LDO rails for sensors, GPS and radio, servo outputs and current-limited pyro channels.',p:'RP2350, ESP32-C6, GPS, dual IMUs'},
+ {t:'BabyVTOL flight computer',who:'Personal',s:'design',img:'babyvtol.jpg',fit:1,alt:'3D render of a purple flight computer board with an RP2350 module, GPS patch antenna, radio module, XT60 battery connector and servo headers',d:'Next flight computer for my EDF thrust-vector vehicle: a 4S input, separate LDO rails for sensors, GPS and radio, servo outputs and current-limited pyro channels.',p:'RP2350, ESP32-C6, GPS, dual IMUs'},
  {t:'Magnetic arming switch',who:'Personal',s:'design',img:'magnetic-arming-switch.jpg',fit:1,alt:'3D render of a small purple arming switch board with BAT+, GND and OUT pads and an arm LED',d:'Arms rocket avionics with a magnet swipe from outside the airframe: north arms, south makes it safe. The state latches, so the magnet comes off after arming, and a solid-state switch has no contacts for launch vibration to open.',p:'Latching magnetic sensing, high-side switch, arm LED, solder pads, no connectors'},
  {t:'ARLISS 2024 rover controller',who:'UCR Aerospace Group',s:'built',d:'Rover main controller: DC motor control with current sensing, AHRS, GPS, logging and power.',p:'Shunt current sense, voltage dividers, op-amp followers'},
  {t:'Balun winder controller',who:'Personal',s:'design',d:'Stepper controller for winding RF baluns, with eFuse and reverse-polarity protection on a 12 or 24 V input.',p:'ESP32, TMC5160 or DRV8825, TPS26600'},
  {t:'Sensor fusion and state estimation',who:'Personal / UCR',s:'sw',d:'Madgwick and Mahony attitude filters in C++, and Kalman filters that rebuild flight states from barometer and accelerometer data.',p:'C++, MATLAB, Simulink, Simscape'},
+ {t:'EDF thrust-vector vehicle',who:'Personal',s:'built',wide:1,tall:1,img:'edf-tvc-vehicle.jpg',alt:'Tall blue 3D-printed vehicle frame on carbon rods, with a battery, a black flight computer, a ducted fan at the base and four servos on the exhaust vanes',d:'Ducted-fan vehicle steered by thrust vectoring: four servos move vanes in the fan exhaust. The frame is 3D printed on carbon rods and runs from a 4S pack. BabyVTOL is the flight computer I am designing for its next version.',p:'EDF turbine, 4 vane servos, 4S power, 3D-printed frame'},
  {t:'Maze solver robot',who:'Project lead, 2023',s:'built',wide:1,img:'maze-solver-side.jpg',alt:'Small two-wheeled maze-solving robot on stacked green PCBs with a ribbon cable, in window light',d:'Autonomous maze-solving robot that maps the maze with a floodfill algorithm and drives with my own PID control. I simulated it in Python first, then ran it in C++.',p:'Floodfill, PID control, Python, C++'}
 ];
 const lab={built:'Built',design:'In design',sw:'Software'};
 document.getElementById('cards').innerHTML=projects.map(x=>{
-const pic=x.img?`<div class="pic${x.fit?' fit':''}"><img src="images/${esc(x.img)}" alt="${esc(x.alt)}" loading="lazy"></div>`:'';
+const pic=x.img?`<div class="pic${x.fit?' fit':''}${x.tall?' tall':''}"><img src="images/${esc(x.img)}" alt="${esc(x.alt)}" loading="lazy"></div>`:'';
 const txt=`<h3>${esc(x.t)}</h3>
 <div class="meta"><span class="tag ${x.s}">${lab[x.s]}</span><span class="tag">${esc(x.who)}</span></div>
 <p>${esc(x.d)}</p>
 <p class="parts">${esc(x.p)}</p>`;
-return x.wide?`<article class="card wide">${pic}<div class="txt">${txt}</div></article>`:`<article class="card">${pic}${txt}</article>`;}).join('');
+return x.wide?`<article class="card wide${x.tall?' port':''}">${pic}<div class="txt">${txt}</div></article>`:`<article class="card">${pic}${txt}</article>`;}).join('');
 const jobs=[
  {c:'Biomerics',r:'Jr. Process Engineer',w:'Jan 2026 to Nov 2026',d:'FDA and ISO 13485 catheter maker. Led a root cause study using 600 measurements from my own vision software, and executed IQ and process validation.'},
  {c:'VelSpace',r:'Avionics Technical Expert',w:'Mar 2025 to present',d:'Remote. Developed a flight computer for flight operations.'},
