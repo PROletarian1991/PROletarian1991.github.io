@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#07130d);--ink:light-dark(#0b0b10,#e8f3ec);--soft:light-dark(#4a5550,#a9bdb1);--g:#00a862;--mist:light-dark(#eafaf2,#0d2117);--line:light-dark(#d6e6dc,#1d3527);--card:light-dark(#fff,#0b1a12);--on:#04140c;--shade:var(--shade);--disp:"Space Grotesk",Inter,sans-serif;--frame:#050807;--cap:#c8d3cc}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#07130d);--ink:light-dark(#0b0b10,#e8f3ec);--soft:light-dark(#4a5550,#a9bdb1);--g:#00a862;--mist:light-dark(#eafaf2,#0d2117);--line:light-dark(#d6e6dc,#1d3527);--card:light-dark(#fff,#0b1a12);--on:#04140c;--shade:var(--shade);--disp:"Space Grotesk",Inter,sans-serif;--frame:#050807;--cap:#c8d3cc;--render:#333333}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;overflow-x:clip}
@@ -134,7 +134,7 @@ nav a:hover,nav a:focus-visible,nav a:active{color:var(--g)}
       <div class="row"><span class="node">RP2040 I2C (3.3 V)</span><span class="arrow">↔</span><span class="node">BSS138 level shift</span><span class="arrow">↔</span><span class="node hot">MAX30102 (1.8 V I2C)</span></div>
       <div class="row"><span class="node">RP2040 UART</span><span class="arrow">↔</span><span class="node">Wio-E5 LoRa</span><span class="arrow">→</span><span class="node">U.FL antenna</span></div>
       <div class="row"><span class="node">RP2040 SPI</span><span class="arrow">→</span><span class="node">SD NAND logging</span></div>
-      <figure class="render"><img src="images/arliss-2025-mission-controller.jpg" width="850" height="688" alt="3D render of the ARLISS 2025 mission controller board: blue PCB with the Wio-E5 LoRa module, U.FL connector, buzzer, JST connectors and green pyro terminals"><figcaption>3D render of the board layout</figcaption></figure>
+      <figure class="render"><img src="images/arliss-2025-mission-controller-photo.jpg" width="1400" height="1050" alt="The assembled ARLISS 2025 mission controller: blue PCB with the Seeed Wio-E5 LoRa module, U.FL connector, buzzer, JST connectors and a green pyro power terminal"><figcaption>The assembled board</figcaption></figure>
     </div>
     <div>
       <ul class="specs">
@@ -160,7 +160,12 @@ nav a:hover,nav a:focus-visible,nav a:active{color:var(--g)}
 .tag.design{background:transparent;color:var(--soft)}
 .card p{margin:0;font-size:15.5px}
 .card .parts{font-size:14px;color:var(--soft)}
-.card .photo{min-height:110px}
+.pic{aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:var(--render)}
+.pic img{display:block;width:100%;height:100%;object-fit:cover}
+.pic.fit img{object-fit:contain}
+.card.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:center}
+.card.wide .txt{display:flex;flex-direction:column;gap:12px}
+@media(max-width:760px){.card.wide{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="projects" class="sec band"><div class="wrap">
   <h2>More boards and projects</h2>
@@ -214,19 +219,22 @@ footer{font-size:14px;color:var(--soft);padding:20px max(5vw,16px)}
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const projects=[
+ {t:'RP2040 flight computer',who:'Personal',s:'built',img:'rp2040-flight-computer.jpg',alt:'Black flight computer PCB with USB-C, microSD slot, servo headers and three screw terminals',d:'Rocket flight computer with a high-g accelerometer, an IMU and a barometer, microSD logging, two pyro channels and servo outputs.',p:'RP2040, ADXL375, BNO055, BMP581'},
+ {t:'BabyVTOL flight computer',who:'Personal',s:'design',img:'babyvtol.jpg',fit:1,alt:'3D render of a purple flight computer board with an RP2350 module, GPS patch antenna, radio module, XT60 battery connector and servo headers',d:'Flight computer for my EDF thrust-vector VTOL: a 4S input, separate LDO rails for sensors, GPS and radio, servo outputs and current-limited pyro channels.',p:'RP2350, ESP32-C6, GPS, dual IMUs'},
+ {t:'Magnetic arming switch',who:'Personal',s:'design',img:'magnetic-arming-switch.jpg',fit:1,alt:'3D render of a small purple arming switch board with BAT+, GND and OUT pads and an arm LED',d:'Arms rocket avionics with a magnet swipe from outside the airframe: north arms, south makes it safe. The state latches, so the magnet comes off after arming, and a solid-state switch has no contacts for launch vibration to open.',p:'Latching magnetic sensing, high-side switch, arm LED, solder pads, no connectors'},
  {t:'ARLISS 2024 rover controller',who:'UCR Aerospace Group',s:'built',d:'Rover main controller: DC motor control with current sensing, AHRS, GPS, logging and power.',p:'Shunt current sense, voltage dividers, op-amp followers'},
  {t:'SMD flight computer',who:'Personal',s:'built',d:'Rocket flight computer; my firmware logs at 200+ Hz and fuses IMU data with Madgwick, Mahony and Kalman filters.',p:'RP2350, ESP32-C6, LSM6DSV32X, BMP390, MMC5983MA, C++, MATLAB'},
- {t:'EDF thrust vector control vehicle',who:'Personal',s:'built',d:'Ducted-fan vehicle steered by thrust vectoring: 4 servos and a turbine on a 4S pack.',p:'Pico 2 W, dual LSM6DSV16X, MMC5983MA, L86-M33 GPS'},
- {t:'BabyVTOL avionics board',who:'Personal',s:'design',d:'Thin 4-layer board with separate LDO rails for sensors, GPS and radio, plus current-limited pyro channels.',p:'RP2350, ESP32-C6, BMP585, TPS25200'},
  {t:'Balun winder controller',who:'Personal',s:'design',d:'Stepper controller for winding RF baluns, with eFuse and reverse-polarity protection on a 12 or 24 V input.',p:'ESP32, TMC5160 or DRV8825, TPS26600'},
- {t:'Magnetic arming switch',who:'Personal',s:'design',d:'Rocket arming switch: a magnet swipe latches a Hall sensor that turns on a high-side MOSFET.',p:'DRV5015, AONR21321, AO3400A'},
+ {t:'Maze solver robot',who:'Project lead, 2023',s:'built',wide:1,img:'maze-solver-side.jpg',alt:'Small two-wheeled maze-solving robot on stacked green PCBs with a ribbon cable, in window light',d:'Autonomous maze-solving robot that maps the maze with a floodfill algorithm and drives with my own PID control. I simulated it in Python first, then ran it in C++.',p:'Floodfill, PID control, Python, C++'}
 ];
 const lab={built:'Built',design:'In design',sw:'Software'};
-document.getElementById('cards').innerHTML=projects.map(x=>`<article class="card">
-<h3>${esc(x.t)}</h3>
+document.getElementById('cards').innerHTML=projects.map(x=>{
+const pic=x.img?`<div class="pic${x.fit?' fit':''}"><img src="images/${esc(x.img)}" alt="${esc(x.alt)}" loading="lazy"></div>`:'';
+const txt=`<h3>${esc(x.t)}</h3>
 <div class="meta"><span class="tag ${x.s}">${lab[x.s]}</span><span class="tag">${esc(x.who)}</span></div>
 <p>${esc(x.d)}</p>
-<p class="parts">${esc(x.p)}</p></article>`).join('');
+<p class="parts">${esc(x.p)}</p>`;
+return x.wide?`<article class="card wide">${pic}<div class="txt">${txt}</div></article>`:`<article class="card">${pic}${txt}</article>`;}).join('');
 const jobs=[
  {c:'Biomerics',r:'Jr. Process Engineer',w:'Jan 2026 to Nov 2026',d:'FDA and ISO 13485 catheter maker. Led a root cause study using 600 measurements from my own vision software, and executed IQ and process validation.'},
  {c:'VelSpace',r:'Avionics Technical Expert',w:'Mar 2025 to present',d:'Remote. Developed a flight computer for flight operations.'},
