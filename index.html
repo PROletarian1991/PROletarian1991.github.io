@@ -172,6 +172,7 @@ nav a:hover,nav a:focus-visible,nav a:active{color:var(--g)}
 .tag{border-radius:999px;padding:4px 12px;border:1px solid var(--line)}
 .tag.built{background:var(--g);color:var(--on);border-color:var(--g);font-weight:600}
 .tag.design{background:transparent;color:var(--soft)}
+.tag.proto{background:transparent;color:var(--g);border-color:var(--g);font-weight:600}
 .card p{margin:0;font-size:15.5px}
 .card .parts{font-size:14px;color:var(--soft)}
 .pic{aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:var(--render)}
@@ -204,6 +205,7 @@ nav a:hover,nav a:focus-visible,nav a:active{color:var(--g)}
 .press h3{font-size:20px;margin-bottom:8px}
 .press a{display:block;border-top:1px solid var(--line);padding:12px 0;text-decoration:none;font-family:var(--disp);font-size:18px}
 .press a:hover{color:var(--g)}
+.press .cite{border-top:1px solid var(--line);padding:12px 0;font-family:var(--disp);font-size:18px}
 .press span{display:block;font-family:var(--body);font-size:14px;color:var(--soft)}
 .extra b{font-family:var(--disp);font-size:17px;display:block;margin-bottom:4px}
 </style>
@@ -216,7 +218,13 @@ nav a:hover,nav a:focus-visible,nav a:active{color:var(--g)}
     <div><b>Certification and languages</b>Level 2 High-Power Rocketry Certification. Spanish (native), English (C1).</div>
   </div>
   <div class="press">
+    <h3>Papers</h3>
+    <a href="https://doi.org/10.5281/zenodo.17726233"><span>GLOC 2023, Oslo. First author</span>Real-time forest fire monitoring in the Guanacaste Conservation Area: a LoRa-based sensor node system with satellite data integration</a>
+    <div class="cite"><span>IAC 2023, Baku. Co-author</span>Adaptative fin structures based on tensegrity according to different flight stages of a model rocket</div>
+  </div>
+  <div class="press">
     <h3>Press</h3>
+    <a href="https://www.ucr.ac.cr/noticias/2025/10/06/conquistar-el-espacio-es-un-sueno-que-cada-vez-esta-mas-cerca-para-las-personas-que-estudian-en-la-ucr.html"><span>UCR Noticias, 6 Oct 2025. Team coverage</span>Conquistar el espacio es un sueño que cada vez está más cerca para las personas que estudian en la UCR</a>
     <a href="https://crhoy.com/nacionales/estudiantes-ticos-van-tras-reto-aeroespacial/"><span>CRHoy, 26 Jul 2025</span>Pocos recursos, pero con grandes sueños: estudiantes ticos van tras reto aeroespacial</a>
     <a href="https://www.ucr.ac.cr/noticias/2024/10/08/la-ucr-presente-en-el-congreso-espacial-centroamericano.html"><span>UCR Noticias, 8 Oct 2024</span>La UCR presente en el Congreso Espacial Centroamericano</a>
   </div>
@@ -252,10 +260,11 @@ const projects=[
  {t:'Wio-E5 LoRa XBee adapter',who:'Personal',s:'built',img:'lora-xbee-adapter.jpg',alt:'Red adapter board carrying a Seeed Wio-E5 LoRa module with XBee-style pin rows on both sides',d:'Puts a Seeed Wio-E5 LoRa module on the standard XBee footprint, so a board laid out for XBee radios can run LoRa. It carried the radio on the ARLISS 2024 rover controller.',p:'Wio-E5, XBee 20-pin footprint, LED enable jumper'},
  {t:'Balun winder controller',who:'Personal',s:'design',d:'Stepper controller for winding RF baluns, with eFuse and reverse-polarity protection on a 12 or 24 V input.',p:'ESP32, TMC5160 or DRV8825, TPS26600'},
  {t:'Sensor fusion and state estimation',who:'Personal / UCR',s:'sw',d:'Madgwick and Mahony attitude filters in C++, and Kalman filters that rebuild flight states from barometer and accelerometer data.',p:'C++, MATLAB, Simulink, Simscape'},
+ {t:'Forest fire LoRa sensor node',who:'First author, 2023',s:'proto',wide:1,tall:1,img:'forest-fire-lora-node.jpg',alt:'Prototype sensor node on blue perfboard with a LoRa board and whip antenna, a small microcontroller, a switch and a magenta 3D-printed vented sensor housing',d:'Solar-powered node that watches for forest fires in the Guanacaste Conservation Area and reports over LoRa. Its gas sensor runs an AI model trained on data from a controlled burn and a test chamber. Two supercapacitors store the energy in place of a lithium cell, so the node cannot start a fire itself. It averages 3.52 mA, about 40 hours on stored charge. I presented it at GLOC 2023 in Oslo.',p:'SAMD21, Wio-E5 LoRa, BME688 with Bosch BSEC, AEM10941 solar harvester, two 250 F supercapacitors'},
  {t:'EDF thrust-vector vehicle',who:'Personal',s:'built',wide:1,tall:1,img:'edf-tvc-vehicle.jpg',alt:'Tall blue 3D-printed vehicle frame on carbon rods, with a battery, a black flight computer, a ducted fan at the base and four servos on the exhaust vanes',d:'Ducted-fan vehicle steered by thrust vectoring: four servos move vanes in the fan exhaust. The frame is 3D printed on carbon rods and runs from a 4S pack. BabyVTOL is the flight computer I am designing for its next version.',p:'EDF turbine, 4 vane servos, 4S power, 3D-printed frame'},
  {t:'Maze solver robot',who:'Project lead, 2023',s:'built',wide:1,img:'maze-solver-side.jpg',alt:'Small two-wheeled maze-solving robot on stacked green PCBs with a ribbon cable, in window light',d:'Autonomous maze-solving robot that maps the maze with a floodfill algorithm and drives with my own PID control. I simulated it in Python first, then ran it in C++.',p:'Floodfill, PID control, Python, C++'}
 ];
-const lab={built:'Built',design:'In design',sw:'Software'};
+const lab={built:'Built',design:'In design',sw:'Software',proto:'Prototype'};
 document.getElementById('cards').innerHTML=projects.map(x=>{
 const pic=x.img?`<div class="pic${x.fit?' fit':''}${x.tall?' tall':''}"><img src="images/${esc(x.img)}" alt="${esc(x.alt)}" loading="lazy"></div>`:'';
 const txt=`<h3>${esc(x.t)}</h3>
